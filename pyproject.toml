@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bls-ocr"
+version = "0.1.0"
+description = "Tiny no-ML reader for the BLS image-grid digit captcha (numpy + Pillow, CPU-only)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "FlamesONE" }]
+keywords = ["captcha", "ocr", "bls", "knn", "image-grid", "digits", "no-ml"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = ["numpy>=1.24", "pillow>=10.0"]
+
+[project.urls]
+Homepage = "https://github.com/FlamesONE/bls-ocr"
+Issues = "https://github.com/FlamesONE/bls-ocr/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bls_ocr"]
+artifacts = ["bls_ocr/bank/**/*.png"]
+
+[tool.hatch.build.targets.sdist]
+include = ["bls_ocr", "tools", "examples", "assets", "tests", "README.md", "LICENSE"]
